@@ -1,0 +1,1109 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --nav-h: 62px;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --ark-vv-offset: 0px;
+  --ark-bg: #0c1322;
+  --ark-surface: rgba(20, 30, 50, 0.9);
+  --ark-surface-strong: rgba(18, 27, 46, 0.96);
+  --ark-input: rgba(12, 20, 36, 0.88);
+  --ark-gold-border: rgba(232, 198, 118, 0.56);
+  --ark-hairline: rgba(196, 214, 245, 0.16);
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background-color: #09101e;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background-color: transparent;
+  color: #edf3fb;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+.no-scrollbar,
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.wuxia-map-crisp-img {
+  image-rendering: high-quality;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* Smooth horizontal touch-scroll strip for mobile tab bars, sub-tabs, avatar strips & toolbars */
+.mobile-h-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.mobile-h-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-h-tabs > * {
+  flex-shrink: 0;
+  touch-action: pan-x pan-y;
+}
+
+.overflow-x-auto.touch-pan-x {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+/* Fixed background layer without strict containment or forced GPU clipping */
+.app-bg-layer {
+  pointer-events: none;
+}
+
+/* Disable heavy wide-area backdrop blur, mix-blend-mode, and infinite decorative idle animations across all devices */
+.backdrop-blur,
+.backdrop-blur-sm,
+.backdrop-blur-md,
+.backdrop-blur-lg,
+.backdrop-blur-xl,
+.backdrop-blur-2xl,
+.backdrop-blur-3xl {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+[class*="mix-blend-"] {
+  mix-blend-mode: normal !important;
+}
+
+.animate-pulse,
+.animate-bounce,
+.animate-ping {
+  animation: none !important;
+}
+
+/* Zero GPU wakeups when user is idle >10s or tab is hidden */
+html[data-ark-idle="1"] *,
+html[data-ark-idle="1"] *::before,
+html[data-ark-idle="1"] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Refined Ark Lite Twilight-Glass & Antique-Gold Surface System (GPU-cool flat borders, zero blur/multi-shadow cost) */
+.ark-lobby-frame {
+  background: linear-gradient(
+    168deg,
+    rgba(22, 32, 56, 0.94) 0%,
+    rgba(14, 21, 38, 0.96) 54%,
+    rgba(17, 26, 46, 0.96) 100%
+  );
+  border: 1px solid rgba(206, 220, 245, 0.28);
+  box-shadow: none;
+}
+
+.ark-gold-title {
+  background: linear-gradient(
+    180deg,
+    #fff8d6 0%,
+    #f5da88 38%,
+    #d4a444 76%,
+    #f6df96 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ark-btn-azure {
+  background: linear-gradient(96deg, #16d2ff 0%, #1d8af8 48%, #1a4ff0 100%);
+  border: 1px solid rgba(140, 232, 255, 0.55);
+  box-shadow: none;
+}
+
+.ark-btn-azure:hover {
+  filter: brightness(1.06);
+}
+
+.ark-btn-gold-frame {
+  background: linear-gradient(
+    180deg,
+    rgba(20, 30, 52, 0.9) 0%,
+    rgba(12, 19, 36, 0.96) 100%
+  );
+  border: 1px solid rgba(232, 198, 118, 0.62);
+  box-shadow: none;
+}
+
+.ark-btn-gold-frame:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 41, 70, 0.94) 0%,
+    rgba(16, 25, 46, 0.98) 100%
+  );
+  border-color: rgba(245, 216, 142, 0.82);
+}
+
+.ark-glass-tile {
+  background: linear-gradient(
+    180deg,
+    rgba(50, 66, 98, 0.72) 0%,
+    rgba(26, 37, 60, 0.86) 100%
+  );
+  border: 1px solid rgba(196, 214, 245, 0.26);
+  box-shadow: none;
+}
+
+.ark-glass-tile:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(62, 82, 118, 0.78) 0%,
+    rgba(32, 46, 74, 0.9) 100%
+  );
+  border-color: rgba(186, 224, 255, 0.42);
+}
+
+.ark-glass-btn {
+  background: linear-gradient(
+    180deg,
+    rgba(48, 62, 92, 0.74) 0%,
+    rgba(24, 34, 56, 0.88) 100%
+  );
+  border: 1px solid rgba(196, 214, 245, 0.26);
+  box-shadow: none;
+}
+
+.ark-glass-btn:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(60, 78, 112, 0.8) 0%,
+    rgba(30, 43, 70, 0.92) 100%
+  );
+  border-color: rgba(186, 224, 255, 0.4);
+}
+
+/* Scoped Dark Luxury Surfaces (backdrop-filter blur removed to keep GPU cool and idle at 0%) */
+.ark-lobby-blur-sm,
+.ark-lobby-blur-md,
+.ark-lobby-blur-xl {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.ark-luxury-gold-title {
+  background: linear-gradient(
+    180deg,
+    #fef3c7 0%,
+    #fde047 42%,
+    #f59e0b 84%,
+    #fcd34d 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ark-luxury-glass-card {
+  background: linear-gradient(
+    165deg,
+    rgba(10, 16, 31, 0.84) 0%,
+    rgba(5, 10, 22, 0.9) 55%,
+    rgba(7, 13, 27, 0.92) 100%
+  );
+  box-shadow: none;
+}
+
+.ark-luxury-cta {
+  background: linear-gradient(
+    105deg,
+    rgba(34, 211, 238, 0.34) 0%,
+    rgba(94, 234, 212, 0.22) 48%,
+    rgba(252, 211, 77, 0.28) 100%
+  );
+  box-shadow: none;
+}
+
+.ark-luxury-cta:hover {
+  background: linear-gradient(
+    105deg,
+    rgba(34, 211, 238, 0.44) 0%,
+    rgba(94, 234, 212, 0.3) 48%,
+    rgba(252, 211, 77, 0.36) 100%
+  );
+  box-shadow: none;
+}
+
+.ark-lobby-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
+
+.ark-lobby-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #67e8f9 0%, #fde047 100%);
+  border: 2px solid #020617;
+  cursor: pointer;
+}
+
+.ark-lobby-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #67e8f9 0%, #fde047 100%);
+  border: 2px solid #020617;
+  cursor: pointer;
+}
+
+/* Lightweight GPU-safe elevated surfaces for scrolling app screens (no blur or multi-shadow cost) */
+.ark-panel-surface {
+  background: linear-gradient(
+    180deg,
+    rgba(25, 36, 58, 0.96) 0%,
+    rgba(17, 25, 42, 0.98) 100%
+  );
+  border: 1px solid rgba(196, 214, 245, 0.14);
+  box-shadow: none;
+}
+
+.ark-story-card {
+  background-color: rgba(2, 6, 23, 0.94);
+  border: 1px solid rgba(132, 194, 255, 0.18);
+  box-shadow: none;
+}
+
+.ark-nav-surface {
+  background-color: rgba(2, 6, 23, 0.97);
+  border-color: rgba(196, 214, 245, 0.15);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Seamless Full-Bleed OLED Phone Frame (Scoped strictly to Điện thoại Showbiz) */
+.ios-phone-chassis {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.ios-phone-screen {
+  background: linear-gradient(180deg, #070b14 0%, #0b1220 100%);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: none;
+  height: calc(100dvh - 82px - var(--safe-t) - var(--safe-b));
+  min-height: 440px;
+  max-height: min(88dvh, 860px);
+}
+
+@media (orientation: landscape) and (max-height: 640px) {
+  .ios-phone-screen {
+    height: calc(100dvh - 70px - var(--safe-t) - var(--safe-b));
+    min-height: 300px;
+    max-height: calc(100dvh - 70px - var(--safe-t) - var(--safe-b));
+  }
+}
+
+.ios-phone-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.ios-dynamic-island {
+  background: rgba(4, 7, 15, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.04);
+}
+
+/* Instant tactile mobile response (<50ms) for all controls inside Điện thoại Showbiz */
+.ios-phone-chassis button,
+.ios-phone-chassis [role='button'],
+.ios-phone-chassis a[href] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 75ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 90ms ease-out,
+    border-color 90ms ease-out,
+    color 90ms ease-out;
+}
+
+.ios-phone-chassis button:not(:disabled):active,
+.ios-phone-chassis [role='button']:not([aria-disabled='true']):active {
+  transform: scale(0.95);
+}
+
+/* Keep horizontal swipe momentum smooth when finger lands directly on a card/tab inside a horizontal rail */
+.ios-phone-chassis .mobile-h-tabs,
+.ios-phone-chassis .mobile-h-tabs > *,
+.ios-phone-chassis .mobile-h-tabs button,
+.ios-phone-chassis .mobile-h-tabs [role='button'],
+.ios-phone-chassis .touch-pan-x button,
+.ios-phone-chassis .touch-pan-x [role='button'] {
+  touch-action: pan-x pan-y;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios-phone-chassis button:not(:disabled):active,
+  .ios-phone-chassis [role='button']:not([aria-disabled='true']):active {
+    transform: none;
+  }
+}
+
+/* iPhone Showbiz Contact List Item — lightweight GPU-safe transitions & tactile iOS press/highlight */
+.showbiz-phone-contact-item {
+  position: relative;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background-color: rgba(14, 22, 37, 0.86);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  transition:
+    background-color 140ms ease-out,
+    border-color 140ms ease-out,
+    transform 120ms ease-out;
+}
+
+.showbiz-phone-contact-item[data-unread='true']:not([data-active='true']) {
+  background-color: rgba(18, 31, 55, 0.92);
+  border-color: rgba(56, 189, 248, 0.24);
+}
+
+.showbiz-phone-contact-item:hover {
+  background-color: rgba(31, 49, 80, 0.95);
+  border-color: rgba(191, 219, 254, 0.28);
+}
+
+.showbiz-phone-contact-item:active {
+  background-color: rgba(36, 60, 100, 0.98);
+  border-color: rgba(125, 211, 252, 0.62);
+  transform: scale(0.984);
+  transition-duration: 70ms;
+}
+
+.showbiz-phone-contact-item[data-active='true'],
+.showbiz-phone-contact-item[data-selected='true'],
+.showbiz-phone-contact-item[aria-selected='true'] {
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.18) 0%,
+    rgba(56, 189, 248, 0.1) 55%,
+    rgba(99, 102, 241, 0.095) 100%
+  );
+  border-color: rgba(56, 189, 248, 0.54);
+}
+
+.showbiz-phone-contact-item[data-active='true']:hover,
+.showbiz-phone-contact-item[data-selected='true']:hover,
+.showbiz-phone-contact-item[aria-selected='true']:hover {
+  border-color: rgba(125, 211, 252, 0.68);
+}
+
+.showbiz-phone-contact-item[data-active='true']:active,
+.showbiz-phone-contact-item[data-selected='true']:active,
+.showbiz-phone-contact-item[aria-selected='true']:active {
+  border-color: rgba(125, 211, 252, 0.78);
+  transform: scale(0.978) translateY(0.5px);
+  transition-duration: 85ms;
+}
+
+.showbiz-phone-contact-item:focus-within {
+  border-color: rgba(125, 211, 252, 0.45);
+}
+
+/* iPhone Showbiz Home Screen — squircle app icons, wallpaper transition & tactile press */
+.ios-wallpaper-layer {
+  transition: background 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms ease;
+}
+
+.ios-app-tile {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ios-app-tile:hover .ios-app-squircle {
+  transform: translateY(-2px) scale(1.035);
+}
+
+.ios-app-tile:active {
+  transform: scale(0.93);
+  transition-duration: 80ms;
+}
+
+.ios-app-squircle {
+  box-shadow: none;
+  transition: transform 190ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ios-home-glass-card {
+  background: rgba(9, 15, 28, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+.ios-home-dock {
+  background: rgba(10, 16, 30, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+/* Clean low-profile scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.24);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.42);
+}
+
+/* Smooth consistent form inputs */
+input,
+textarea,
+select {
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Active streaming caret only (paused automatically when idle) */
+@keyframes stream-caret-blink {
+  0%, 100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.22;
+  }
+}
+
+.stream-caret {
+  animation: stream-caret-blink 1.15s ease-in-out infinite;
+}
+
+.stream-text-breathing {
+  opacity: 0.92;
+  animation: none;
+}
+
+/* Cultivation item rarity static accents (0fps GPU idle cost — infinite shimmer/glow/twinkle removed) */
+.item-card-shimmer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.item-shimmer-epic::after,
+.item-shimmer-legendary::after,
+.item-shimmer-immortal::after {
+  content: none;
+  animation: none;
+}
+
+.item-shimmer-immortal::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    125deg,
+    rgba(254, 240, 138, 0.72),
+    rgba(244, 114, 182, 0.68),
+    rgba(125, 211, 252, 0.72),
+    rgba(110, 231, 183, 0.65),
+    rgba(254, 240, 138, 0.72)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.82;
+  animation: none;
+}
+
+.item-twinkle-star {
+  opacity: 0.9;
+  animation: none;
+}
+
+.item-text-immortal {
+  background: linear-gradient(
+    95deg,
+    #fef08a 0%,
+    #fbcfe8 34%,
+    #bae6fd 66%,
+    #a7f3d0 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Global Tactile Touch Feedback for Mobile & Desktop Buttons (GPU-safe properties only) */
+:where(button, [role="button"], a[href], summary, [data-tactile="true"]) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    transform 75ms cubic-bezier(0.2, 0, 0, 1),
+    scale 75ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 85ms ease-out,
+    border-color 85ms ease-out;
+}
+
+:where(button, [role="button"], summary, [data-tactile="true"]) {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:where(button, [role="button"], a[href], summary, [data-tactile="true"]):not(:disabled):not([aria-disabled="true"]):not([data-no-tactile="true"]):active {
+  scale: 0.96;
+  filter: brightness(0.93);
+}
+
+@supports not (scale: 1) {
+  :where(button, [role="button"], a[href], summary, [data-tactile="true"]):not(:disabled):not([aria-disabled="true"]):not([data-no-tactile="true"]):active {
+    transform: scale(0.96);
+  }
+}
+
+@keyframes ark-touch-flash-ring {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(56, 189, 248, 0.56),
+      inset 0 0 0 1px rgba(186, 230, 253, 0.52);
+  }
+  42% {
+    box-shadow:
+      0 0 0 4px rgba(56, 189, 248, 0.24),
+      inset 0 0 0 1px rgba(125, 211, 252, 0.42);
+  }
+  100% {
+    box-shadow:
+      0 0 0 7px rgba(56, 189, 248, 0),
+      inset 0 0 0 1px rgba(56, 189, 248, 0);
+  }
+}
+
+.ark-touch-flash {
+  animation: ark-touch-flash-ring 220ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+/* Compositor-only (transform + opacity) entry for non-blocking Contract Offer Toast */
+@keyframes ark-toast-slide-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.ark-toast-enter {
+  animation: ark-toast-slide-in 190ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Pause continuous idle decorative animations & backdrop blur on touch/mobile devices to prevent iOS Safari GPU stalls */
+@media (pointer: coarse), (max-width: 768px) {
+  .ark-lobby-blur-sm,
+  .ark-lobby-blur-md,
+  .ark-lobby-blur-xl {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .stream-text-breathing,
+  .item-shimmer-epic::after,
+  .item-shimmer-legendary::after,
+  .item-shimmer-immortal::before,
+  .item-shimmer-immortal::after,
+  .item-twinkle-star {
+    animation: none;
+  }
+}
+
+/* Mobile Chat/Story GPU, Static DOM & Native Window Scroll Optimization (<= 768px) */
+.ark-chat-scroll-root,
+.ark-chat-scroll-root main,
+.ark-chat-scroll-root article {
+  content-visibility: visible !important;
+  contain: none !important;
+}
+
+@media (max-width: 768px) {
+  .ark-chat-scroll-root {
+    min-height: 100dvh;
+    height: auto !important;
+    max-height: none !important;
+    overflow-y: visible !important;
+    background-color: #020617;
+  }
+
+  .ark-chat-scroll-root main {
+    height: auto !important;
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
+
+  /* Strip backdrop-filter blur & CSS filters on cards/panels/buttons without universal * selector overhead */
+  .ark-chat-scroll-root :is(article, section, header, nav, aside, button, [role="button"], .ark-nav-surface, .ark-story-card, .ark-panel-surface) {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    filter: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Flat static dark surfaces + 1px monochrome slate-800 borders on mobile */
+  .ark-chat-scroll-root .ark-nav-surface,
+  .ark-chat-scroll-root > div > header {
+    background: #020617 !important;
+    border-color: #1e293b !important;
+    box-shadow: none !important;
+  }
+
+  .ark-chat-scroll-root .ark-story-card,
+  .ark-chat-scroll-root article {
+    background-color: #0f172a !important;
+    background-image: none !important;
+    border: 1px solid #1e293b !important;
+    box-shadow: none !important;
+  }
+
+  .ark-chat-scroll-root .ark-panel-surface {
+    background: #0f172a !important;
+    border: 1px solid #1e293b !important;
+    box-shadow: none !important;
+  }
+
+  :where(button, [role="button"], a[href], summary, [data-tactile="true"]):not(:disabled):not([aria-disabled="true"]):not([data-no-tactile="true"]):active {
+    filter: none;
+  }
+
+  .ark-touch-flash {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stream-caret,
+  .stream-text-breathing,
+  .item-shimmer-epic::after,
+  .item-shimmer-legendary::after,
+  .item-shimmer-immortal::before,
+  .item-shimmer-immortal::after,
+  .item-twinkle-star,
+  .ark-touch-flash,
+  .ark-toast-enter {
+    animation: none;
+  }
+
+  :where(button, [role="button"], a[href], summary, [data-tactile="true"]):not(:disabled):not([aria-disabled="true"]):not([data-no-tactile="true"]):active {
+    scale: 1;
+    transform: none;
+    filter: brightness(0.9);
+  }
+}
+
+/* ============================================================================
+ * Phòng Chiếu Kính Giới — 6 Book-Page Reading Skins (Prose Container ONLY)
+ * Strictly isolated to `.ark-kg-prose-frame[data-kg-skin]` before Cục Diện Kính Giới;
+ * never alters Cục Diện Kính Giới (`[data-ark-kg-status-island="1"]` / `.lkp-status`).
+ * ============================================================================ */
+
+/* Fix Vietnamese diacritic splitting (e.g. "Đâ ̀u") across book-frame prose & opening subtitles on Safari/Chrome */
+.ark-kg-prose-frame,
+.ark-kg-prose-frame * {
+  font-variant-ligatures: none !important;
+  font-feature-settings: "liga" 0, "clig" 0, "dlig" 0 !important;
+  text-rendering: optimizeLegibility !important;
+}
+
+.ark-kg-prose-frame :where(
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  [class*="title"],
+  [class*="sub"],
+  [class*="stamp"],
+  [class*="hdr"],
+  [class*="hd"],
+  [class*="head"],
+  [class*="chap"],
+  [class*="opener"],
+  [class*="kicker"]
+) {
+  font-variant-ligatures: none !important;
+  font-feature-settings: "liga" 0, "clig" 0, "dlig" 0 !important;
+  text-rendering: optimizeLegibility !important;
+  letter-spacing: normal !important;
+}
+
+.lkp-render-root .ark-kg-prose-frame[data-kg-skin],
+.ark-kg-prose-frame[data-kg-skin] {
+  position: relative !important;
+  box-sizing: border-box !important;
+  border-radius: 0.75rem !important;
+  padding: 1.25rem !important;
+  margin-bottom: 1rem !important;
+  opacity: 1 !important;
+  isolation: isolate !important;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+@media (min-width: 640px) {
+  .lkp-render-root .ark-kg-prose-frame[data-kg-skin],
+  .ark-kg-prose-frame[data-kg-skin] {
+    padding: 1.75rem !important;
+  }
+}
+
+.ark-kg-prose-frame[data-kg-skin] + [data-ark-kg-status-island="1"] {
+  margin-top: 1rem;
+}
+
+/* Keep nested plain prose wrappers transparent so the solid book-page surface always shines through */
+.ark-kg-prose-frame[data-kg-skin] :where(.lkp-prose, .lkp-paper, .lkp-folio, .lkp-body, .lkp-content, .lkp-main, .lkp-text) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* 1. Giấy Tuyên Thư Quyển — solid warm parchment (#f4ecda), double bronze border (#b89f72), deep ink (#261d15), warm russet titles (#4a2511) */
+.lkp-render-root .ark-kg-prose-frame[data-kg-skin="giay_tuyen"],
+.ark-kg-prose-frame[data-kg-skin="giay_tuyen"] {
+  background-color: #f4ecda !important;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(138, 108, 66, 0.03) 0px,
+      rgba(138, 108, 66, 0.03) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    radial-gradient(
+      rgba(116, 86, 48, 0.045) 0.75px,
+      transparent 0.75px
+    ),
+    linear-gradient(180deg, #f4ecda 0%, #f4ecda 60%, #eee2c9 100%) !important;
+  background-size: 100% 28px, 18px 18px, 100% 100% !important;
+  border: 4px double #b89f72 !important;
+  outline: 1px solid rgba(184, 159, 114, 0.5) !important;
+  outline-offset: -8px !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.34), inset 0 0 0 1px rgba(255, 252, 244, 0.45) !important;
+  color: #261d15 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="giay_tuyen"] :where(p, li, span:not([class*="lkp-badge"]):not([class*="lkp-tag"]), div:not(.ark-ui-island):not([class*="lkp-status"]):not([class*="lkp-mind"])) {
+  color: #261d15 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="giay_tuyen"] :where(h1, h2, h3, h4, h5, h6, .lkp-title, .lkp-sub, .lkp-subtitle, .lkp-hdr, .lkp-hd, [class*="title"], [class*="sub"]) {
+  color: #4a2511 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="giay_tuyen"] :where(strong, b) {
+  color: #1c140d !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="giay_tuyen"] :where(em, i) {
+  color: #4a3726 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="giay_tuyen"] :where(.lkp-dlg) {
+  color: #4a2511 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="giay_tuyen"] :where(blockquote) {
+  background-color: rgba(184, 159, 114, 0.18) !important;
+  border-left-color: #9e8253 !important;
+  color: #36281c !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="giay_tuyen"] :where(hr) {
+  border-color: rgba(184, 159, 114, 0.55) !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="giay_tuyen"] :where(ruby) {
+  color: #261d15 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="giay_tuyen"] :where(rt) {
+  color: #6b4122 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="giay_tuyen"] :where(code) {
+  background-color: rgba(138, 108, 66, 0.14) !important;
+  color: #4a2511 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="giay_tuyen"] button[data-ark-char] {
+  color: #5c2712 !important;
+  background-color: rgba(184, 159, 114, 0.2) !important;
+  border-color: rgba(154, 120, 72, 0.42) !important;
+}
+
+/* 2. Thanh Từ Thủy Mặc — solid celadon paper (#e6efe9), muted jade border (#7aa396), deep ink-green text (#162622) */
+.lkp-render-root .ark-kg-prose-frame[data-kg-skin="thanh_tu"],
+.ark-kg-prose-frame[data-kg-skin="thanh_tu"] {
+  background-color: #e6efe9 !important;
+  background-image:
+    radial-gradient(
+      rgba(22, 38, 34, 0.04) 0.75px,
+      transparent 0.75px
+    ),
+    linear-gradient(180deg, #eaf2ed 0%, #e6efe9 60%, #dde9e1 100%) !important;
+  background-size: 20px 20px, 100% 100% !important;
+  border: 2px solid #7aa396 !important;
+  outline: 1px solid rgba(122, 163, 150, 0.4) !important;
+  outline-offset: -6px !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.4) !important;
+  color: #162622 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="thanh_tu"] :where(p, li, span:not([class*="lkp-badge"]):not([class*="lkp-tag"]), div:not(.ark-ui-island):not([class*="lkp-status"]):not([class*="lkp-mind"])) {
+  color: #162622 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="thanh_tu"] :where(h1, h2, h3, h4, h5, h6, .lkp-title, .lkp-sub, .lkp-subtitle, .lkp-hdr, .lkp-hd, [class*="title"], [class*="sub"]) {
+  color: #0e3d35 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="thanh_tu"] :where(strong, b) {
+  color: #0d1c18 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="thanh_tu"] :where(em, i) {
+  color: #2d4a44 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="thanh_tu"] :where(.lkp-dlg) {
+  color: #0f473e !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="thanh_tu"] :where(blockquote) {
+  background-color: rgba(122, 163, 150, 0.14) !important;
+  border-left-color: #5b8b7c !important;
+  color: #1f3631 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="thanh_tu"] :where(hr) {
+  border-color: rgba(122, 163, 150, 0.5) !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="thanh_tu"] :where(ruby) {
+  color: #162622 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="thanh_tu"] :where(rt) {
+  color: #245c52 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="thanh_tu"] :where(code) {
+  background-color: rgba(122, 163, 150, 0.16) !important;
+  color: #0e3d35 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="thanh_tu"] button[data-ark-char] {
+  color: #0f443b !important;
+  background-color: rgba(122, 163, 150, 0.18) !important;
+  border-color: rgba(91, 139, 124, 0.42) !important;
+}
+
+/* 3. Sương Hồng Ngà Say — solid warm ivory-rose paper (#f8ecef), classic peach-rose border (#c98a9b), deep rose-brown text (#2d161e) */
+.lkp-render-root .ark-kg-prose-frame[data-kg-skin="suong_hong"],
+.ark-kg-prose-frame[data-kg-skin="suong_hong"] {
+  background-color: #f8ecef !important;
+  background-image:
+    radial-gradient(
+      rgba(165, 76, 98, 0.04) 0.75px,
+      transparent 0.75px
+    ),
+    linear-gradient(180deg, #faf0f3 0%, #f8ecef 60%, #f2e1e6 100%) !important;
+  background-size: 20px 20px, 100% 100% !important;
+  border: 2px solid #c98a9b !important;
+  outline: 1px solid rgba(201, 138, 155, 0.4) !important;
+  outline-offset: -6px !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.42) !important;
+  color: #2d161e !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="suong_hong"] :where(p, li, span:not([class*="lkp-badge"]):not([class*="lkp-tag"]), div:not(.ark-ui-island):not([class*="lkp-status"]):not([class*="lkp-mind"])) {
+  color: #2d161e !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="suong_hong"] :where(h1, h2, h3, h4, h5, h6, .lkp-title, .lkp-sub, .lkp-subtitle, .lkp-hdr, .lkp-hd, [class*="title"], [class*="sub"]) {
+  color: #6e2236 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="suong_hong"] :where(strong, b) {
+  color: #220f16 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="suong_hong"] :where(em, i) {
+  color: #542d3a !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="suong_hong"] :where(.lkp-dlg) {
+  color: #75253b !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="suong_hong"] :where(blockquote) {
+  background-color: rgba(201, 138, 155, 0.14) !important;
+  border-left-color: #b56e82 !important;
+  color: #42222c !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="suong_hong"] :where(hr) {
+  border-color: rgba(201, 138, 155, 0.5) !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="suong_hong"] :where(ruby) {
+  color: #2d161e !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="suong_hong"] :where(rt) {
+  color: #7d2e44 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="suong_hong"] :where(code) {
+  background-color: rgba(201, 138, 155, 0.16) !important;
+  color: #6e2236 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="suong_hong"] button[data-ark-char] {
+  color: #732339 !important;
+  background-color: rgba(201, 138, 155, 0.18) !important;
+  border-color: rgba(181, 110, 130, 0.42) !important;
+}
+
+/* 4. Lăng Kính Tinh Khung — solid deep night-blue (#0d152a), silver-blue border (#4f6fa8), bright ivory text (#e2e8f0) */
+.lkp-render-root .ark-kg-prose-frame[data-kg-skin="lang_kinh"],
+.ark-kg-prose-frame[data-kg-skin="lang_kinh"] {
+  background-color: #0d152a !important;
+  background-image:
+    radial-gradient(1px 1px at 14% 22%, rgba(199, 210, 254, 0.5) 0, transparent 100%),
+    radial-gradient(1px 1px at 78% 18%, rgba(165, 180, 252, 0.42) 0, transparent 100%),
+    radial-gradient(1.2px 1.2px at 42% 64%, rgba(186, 230, 253, 0.36) 0, transparent 100%),
+    radial-gradient(1px 1px at 88% 76%, rgba(147, 197, 253, 0.42) 0, transparent 100%),
+    linear-gradient(175deg, #0d152a 0%, #101b36 55%, #0b1224 100%) !important;
+  border: 1.5px solid #4f6fa8 !important;
+  outline: 1px solid rgba(79, 111, 168, 0.3) !important;
+  outline-offset: -5px !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.42) !important;
+  color: #e2e8f0 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="lang_kinh"] :where(p, li, span:not([class*="lkp-badge"]):not([class*="lkp-tag"]), div:not(.ark-ui-island):not([class*="lkp-status"]):not([class*="lkp-mind"])) {
+  color: #e2e8f0 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="lang_kinh"] :where(h1, h2, h3, h4, h5, h6, .lkp-title, .lkp-sub, .lkp-subtitle, .lkp-hdr, .lkp-hd, [class*="title"], [class*="sub"]) {
+  color: #dbeafe !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="lang_kinh"] :where(strong, b) {
+  color: #f8fafc !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="lang_kinh"] :where(em, i) {
+  color: #cbd5e1 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="lang_kinh"] :where(blockquote) {
+  background-color: rgba(79, 111, 168, 0.14) !important;
+  border-left-color: #6085c4 !important;
+  color: #dbeafe !important;
+}
+
+/* 5. Mặc Ngọc Đọc Đêm — solid deep obsidian-jade (#090b10), smoke-gray border (#272d3a), soft bright silver text (#d1d5db) */
+.lkp-render-root .ark-kg-prose-frame[data-kg-skin="mac_ngoc"],
+.ark-kg-prose-frame[data-kg-skin="mac_ngoc"] {
+  background-color: #090b10 !important;
+  background-image: linear-gradient(180deg, #090b10 0%, #0c0f16 100%) !important;
+  border: 1.5px solid #272d3a !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5) !important;
+  color: #d1d5db !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="mac_ngoc"] :where(p, li, span:not([class*="lkp-badge"]):not([class*="lkp-tag"]), div:not(.ark-ui-island):not([class*="lkp-status"]):not([class*="lkp-mind"])) {
+  color: #d1d5db !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="mac_ngoc"] :where(h1, h2, h3, h4, h5, h6, .lkp-title, .lkp-sub, .lkp-subtitle, .lkp-hdr, .lkp-hd, [class*="title"], [class*="sub"]) {
+  color: #f3f4f6 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="mac_ngoc"] :where(strong, b) {
+  color: #f9fafb !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="mac_ngoc"] :where(em, i) {
+  color: #cbd5e1 !important;
+}
+
+.ark-kg-prose-frame[data-kg-skin="mac_ngoc"] :where(blockquote) {
+  background-color: rgba(39, 45, 58, 0.45) !important;
+  border-left-color: #4b5563 !important;
+  color: #e5e7eb !important;
+}
+
+/* Re-shield dark FateUI / collapsible <details> (Tiếng lòng / HUD) islands nested inside book-page skins */
+.ark-kg-prose-frame[data-kg-skin] :where(.ark-ui-island, .ark-ui-island *, details, details *) {
+  color: revert-layer !important;
+}
+
+
